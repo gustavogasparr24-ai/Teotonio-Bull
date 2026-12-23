@@ -1,0 +1,148 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teotônio Bull</title>
+<meta name="claude:search" content="Site em português contra bullying e cyberbullying no Colégio Teotônio Vilela. Tem relato com conversa, área da equipe, ajuda, diário e orientações.">
+<style>
+:root{--bg:#15121f;--card:#242036;--tx:#f4f1ff;--li:#c6f432;--ro:#b79cff;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{font-size:106%}html.grande{font-size:135%}
+body{margin:0;background:var(--bg);color:var(--tx);font:1rem/1.6 system-ui,sans-serif}
+header{display:flex;gap:8px;align-items:center;padding:10px 16px;border-bottom:4px solid var(--li)}header b{flex:1;font-size:1.2rem}
+main{max-width:640px;margin:auto;padding:0 16px 110px}
+h1{font-size:2.3rem;line-height:1.1;color:var(--li)}h2{border-bottom:3px solid var(--ro);padding-bottom:6px}
+nav{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border-top:4px solid var(--li);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav a{color:var(--tx);text-decoration:none;text-align:center;font-size:.75rem;padding:6px 0}nav a span{display:block;font-size:1.3rem}nav a[aria-current]{background:var(--li);color:#15121f}
+.card{background:var(--card);padding:14px;margin:12px 0;border-left:5px solid var(--ro);white-space:pre-wrap;overflow-wrap:anywhere}
+.eu{margin-left:30px;border-left-color:var(--li)}
+.bt,button{display:inline-block;font:inherit;font-weight:700;background:var(--li);color:#15121f;border:0;padding:11px 14px;margin:10px 8px 0 0;text-decoration:none;cursor:pointer}
+header button{margin:0;padding:6px 10px;background:var(--card);color:var(--tx)}button:disabled{opacity:.5}
+.blocos{display:grid;grid-template-columns:1fr 1fr;gap:10px}.blocos a{background:var(--card);color:var(--tx);text-decoration:none;padding:18px 12px;border-bottom:4px solid var(--li);font-weight:700}
+label{display:block;margin-top:12px}input,select,textarea{width:100%;font:inherit;padding:11px;background:var(--bg);color:var(--tx);border:2px solid var(--ro)}input[type=checkbox]{width:auto;margin-right:8px}
+summary{font-weight:700;cursor:pointer}
+.bt,button{font-size:.85rem;padding:8px 14px;border-radius:10px}header button{padding:5px 10px}
+.card,input,select,textarea{border-radius:12px}
+.blocos{gap:8px}.blocos a{padding:12px 10px;font-size:.85rem;border:1px solid var(--ro);border-radius:14px;text-align:center}
+nav{gap:4px;border-top-width:2px}nav a{font-size:.7rem;padding:4px 0;border-radius:10px}nav a span{font-size:1.05rem}
+#ajuda .bt{display:inline-block;min-width:47%;text-align:center}
+</style></head><body>
+<header><b>Teotônio Bull</b><button id="bLetra">A+</button><button id="bEsc">Esconder</button></header>
+<main>
+<section id="inicio"><h1>Sua voz importa.</h1><p>Falar é o primeiro passo. O que fizeram com você não é culpa sua.</p>
+<div class="blocos"><a href="#relatar">📝 Fazer um relato</a><a href="#conversa">💬 Minha conversa</a><a href="#aprender">📘 Aprender</a><a href="#ajuda">🆘 Preciso de ajuda</a></div>
+<h2>Sobre o projeto</h2><p class="card">Projeto independente para combater o bullying e o cyberbullying, com foco no Colégio Teotônio Vilela. No futuro, pode passar para outra pessoa responsável.</p></section>
+
+<section id="relatar" hidden><h2>Fazer um relato</h2><p>A equipe lê o que você enviar. Se não souber um nome ou turma, escreva “não sei”.</p>
+<label>Você é<select id="papel"><option>Quem está sofrendo</option><option>Quem viu acontecer</option></select></label>
+<label>Nome de quem está sofrendo<input id="nome"></label><label>Turma de quem está sofrendo<input id="serie"></label>
+<label>Nome de quem fez<input id="quem"></label><label>Turma de quem fez<input id="turma"></label>
+<label>Onde<select id="onde"><option>No colégio</option><option>Na internet</option><option>Nos dois</option></select></label>
+<label>O que aconteceu, e quando<textarea id="fato" rows="5"></textarea></label>
+<label><input type="checkbox" id="urg">É urgente ou estou com medo</label>
+<button id="bRel">Enviar relato</button><p id="a1" role="status"></p></section>
+
+<section id="conversa" hidden><h2>Minha conversa</h2><p>A resposta pode demorar. Em perigo, ligue 190.</p><div id="minha"><p>Suas mensagens aparecem aqui.</p></div>
+<label>Nova mensagem<textarea id="msg" rows="3"></textarea></label><button id="bMsg">Enviar</button><p id="a2" role="status"></p></section>
+
+<section id="ajuda" hidden><h2>Ajuda agora</h2><p class="card">Se há risco, procure um adulto perto de você e ligue.</p>
+<a class="bt" href="tel:190">190 Polícia</a><a class="bt" href="tel:192">192 SAMU</a><a class="bt" href="tel:188">188 CVV</a><a class="bt" href="tel:100">100 Direitos Humanos</a>
+<p>Também ajudam: coordenação do colégio, Conselho Tutelar, CRAS e SaferNet (safernet.org.br).</p>
+<h2>Respirar um pouco</h2><p class="card" id="resp">Toque e acompanhe.</p><button id="bResp">Começar</button></section>
+
+<section id="mais" hidden><h2>Mais</h2><div class="blocos"><a href="#aprender">📘 Aprender</a><a href="#diario">📒 Diário</a><a href="#opinar">💡 Sugestões e bugs</a><a href="#equipe">🔒 Equipe</a></div></section>
+
+<section id="aprender" hidden><h2>Aprender</h2>
+<details class="card"><summary>O que é bullying?</summary>Agressão repetida e de propósito: apelidos, humilhação, exclusão, ameaças ou violência.</details>
+<details class="card"><summary>E cyberbullying?</summary>É o bullying pela internet: ofensas, montagens, fotos espalhadas e perfis falsos.</details>
+<details class="card"><summary>É crime?</summary>A Lei 14.811/2024 incluiu os dois no Código Penal. Para menores, vale o Estatuto da Criança e do Adolescente.</details>
+<details class="card"><summary>O que fazer</summary>Guarde prints com data, não revide, bloqueie, denuncie o perfil e conte a um adulto.</details>
+<details class="card"><summary>Vi acontecer</summary>Não ria nem compartilhe. Apoie a pessoa e avise um adulto.</details></section>
+
+<section id="diario" hidden><h2>Meu diário</h2><p>Fica só neste aparelho e não vai para a equipe. Quem usar o aparelho pode ler.</p><textarea id="nota" rows="4" aria-label="Anotação"></textarea><button id="bNota">Salvar</button><button id="bLimpa">Apagar tudo</button><div id="notas" class="card"></div></section>
+
+<section id="opinar" hidden><h2>Sugestões e bugs</h2><label>O que é?<select id="tipo"><option value="sugestoes">Sugestão</option><option value="bugs">Bug</option></select></label><label>Escreva<textarea id="sug" rows="4"></textarea></label><button id="bSug">Enviar</button><p id="a3" role="status"></p></section>
+
+<section id="equipe" hidden><h2>Área da equipe</h2>
+<div id="porta"><!--G--><label>Código<input id="cod" type="password"></label><button id="bCod">Entrar</button><p id="a4" role="status"></p></div>
+<div id="painel" hidden><button data-aba="abaC">Conversas</button><button data-aba="sugestoes">Sugestões</button><button data-aba="bugs">Bugs</button>
+<div id="abaC" class="aba"><p id="resumo" class="card">Carregando...</p><label>Mostrar<select id="filtro"><option value="">Em aberto</option><option>Aguardando resposta</option><option>Respondido</option><option>Resolvido</option></select></label><div id="lista"></div></div>
+<div id="sugestoes" class="aba" hidden></div><div id="bugs" class="aba" hidden></div></div></section>
+</main>
+<nav><a href="#inicio"><span>🏠</span>Início</a><a href="#relatar"><span>📝</span>Relatar</a><a href="#conversa"><span>💬</span>Conversa</a><a href="#ajuda"><span>🆘</span>Ajuda</a><a href="#mais"><span>☰</span>Mais</a></nav>
+<div id="capa" hidden style="position:fixed;inset:0;z-index:9;background:#fff;color:#222;padding:60px 20px"><b>Lista de estudos</b><p>Matemática, Português, História.</p><button id="bVoltar" style="background:none;color:#999">voltar</button></div>
+<script>
+const CODIGO='bull2027';
+const $=id=>document.getElementById(id), v=id=>$(id).value.trim();
+function ir(id){const s=id&&document.querySelector('main>section[id="'+CSS.escape(id)+'"]');id=s?id:'inicio';
+ document.querySelectorAll('main>section').forEach(x=>x.hidden=x.id!==id);
+ document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ try{history.replaceState(null,'','#'+id)}catch(e){}scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();ir(a.hash.slice(1))}});
+ir(location.hash.slice(1));
+function el(tag,texto,classe){const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;return e}
+const novoId=()=>Date.now()+'-'+Math.random().toString(36).slice(2,8), agora=()=>new Date().toISOString();
+const balao=(x,nome)=>el('p',`${x.equipe?'Equipe':nome}, ${new Date(x.data).toLocaleString('pt-BR')}${x.urgente?' (urgente)':''}\n${x.texto}`,'card'+(x.equipe?'':' eu'));
+const ordenar=q=>q.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>a.data.localeCompare(b.data));
+/*BACKEND*/
+const pronto=(async()=>{if(!window.claude)return null;const db=await window.claude.use('db'),u=await window.claude.use('user');return db&&u?{db,eu:await u.id()}:null})();
+/*FIM*/
+function toqueDuplo(b,fazer){let certeza=false;const t=b.textContent;b.onclick=async()=>{if(!certeza){certeza=true;b.textContent='Toque de novo para confirmar';return}certeza=false;b.textContent=t;try{await fazer()}catch(e){b.textContent='Não foi possível'}}}
+async function minha(){try{const p=await pronto;if(!p)return;const col=p.db.collection('relatos/'+p.eu+'/itens');
+ col.onSnapshot(q=>{const l=ordenar(q);
+  $('minha').replaceChildren(...(l.length?l.map(x=>{const e=balao(x,'Você');if(!x.equipe){const b=el('button','Apagar');toqueDuplo(b,()=>col.doc(x.id).delete());e.append(el('br'),b)}return e}):[el('p','Suas mensagens aparecem aqui.')]))},()=>{})}catch(e){}}
+async function enviar(botao,col,campo,texto,av,extra){const diz=t=>$(av).textContent=t;
+ if(!v(campo))return diz('Escreva antes de enviar.');
+ $(botao).disabled=true;diz('Enviando...');
+ try{const p=await pronto;if(!p)throw{message:'sem conexão com o banco de dados'};
+  await p.db.doc(col+'/'+p.eu).set({ok:true});
+  await p.db.collection(col+'/'+p.eu+'/itens').doc(novoId()).set({texto,data:agora(),...extra});
+  $(campo).value='';diz('Enviado.');return true}
+ catch(e){diz('Não foi enviado. Seu texto continua aqui. Em urgência, ligue 190. Motivo: '+(e.code||e.message))}
+ finally{$(botao).disabled=false}}
+$('bRel').onclick=async()=>{if(['nome','serie','quem','turma','fato'].some(i=>!v(i)))return $('a1').textContent='Preencha os nomes, as turmas e o que aconteceu.';
+ const t=`Sou: ${v('papel')}\nNome: ${v('nome')}\nTurma: ${v('serie')}\nOnde: ${v('onde')}\nQuem fez: ${v('quem')}\nTurma de quem fez: ${v('turma')}\nO que aconteceu: ${v('fato')}`;
+ if(await enviar('bRel','relatos','fato',t,'a1',{urgente:$('urg').checked})){$('urg').checked=false;ir('conversa')}};
+$('bMsg').onclick=()=>enviar('bMsg','relatos','msg',v('msg'),'a2');
+$('bSug').onclick=()=>enviar('bSug',v('tipo'),'sug',v('sug'),'a3');
+
+const casos=new Map();let aberto=false;
+function atualizar(){let esp=0,urg=0,tot=0;
+ casos.forEach(c=>{c.box.hidden=!c.ultimo;if(!c.ultimo)return;tot++;
+  c.fechado=!!(c.resolvido&&(c.ultimo.equipe||c.ultimo.data<=c.em));
+  const est=c.fechado?'Resolvido':c.ultimo.equipe?'Respondido':'Aguardando resposta',u=c.urgente&&!c.fechado;
+  if(est==='Aguardando resposta')esp++;if(u)urg++;
+  c.titulo.textContent=c.nome+': '+(u?'URGENTE. ':'')+est;c.box.style.order=u?0:1;
+  c.box.hidden=v('filtro')?v('filtro')!==est:c.fechado});
+ $('resumo').textContent=`${tot} relato(s), ${esp} aguardando, ${urg} urgente(s).`}
+$('filtro').onchange=atualizar;
+const semAcesso=()=>$('resumo').textContent='Sem permissão. Só quem é da equipe vê os relatos.';
+function abrirCaso(db,uid){const base='relatos/'+uid,box=el('details','','card'),titulo=el('summary'),msgs=el('div'),t=el('textarea'),b=el('button','Responder'),r=el('button','Marcar resolvido / reabrir'),av=el('p');
+ t.setAttribute('aria-label','Resposta');box.append(titulo,msgs,t,b,r,av);$('lista').append(box);
+ const c={box,titulo,nome:'Pessoa '+(casos.size+1)};casos.set(uid,c);const falhou=()=>av.textContent='Não salvou. Confira se você é da equipe.';
+ box.ontoggle=()=>{if(box.open)casos.forEach(o=>{if(o.box!==box)o.box.open=false})};
+ b.onclick=async()=>{const texto=t.value.trim();if(!texto)return;b.disabled=true;try{await db.collection(base+'/itens').doc(novoId()).set({texto,data:agora(),equipe:true});t.value='';av.textContent='Enviado.'}catch(e){falhou()}b.disabled=false};
+ r.onclick=()=>db.doc(base+'/meta/estado').set({resolvido:!c.fechado,em:agora()}).catch(falhou);
+ db.collection(base+'/itens').onSnapshot(q=>{const l=ordenar(q),m=l.map(x=>!x.equipe&&/^Nome: (.+)$/m.exec(x.texto)).find(Boolean);
+  if(m)c.nome=m[1];c.ultimo=l[l.length-1];c.urgente=l.some(x=>x.urgente);msgs.replaceChildren(...l.map(x=>balao(x,'Aluno')));atualizar()},()=>{});
+ db.doc(base+'/meta/estado').onSnapshot(s=>{const d=s.exists?s.data():{};c.resolvido=d.resolvido;c.em=d.em||'';atualizar()},()=>{});
+}
+$('cod').onkeydown=e=>{if(e.key==='Enter')$('bCod').click()};
+$('bCod').onclick=async()=>{
+ if(v('cod').toLowerCase()!==CODIGO)return $('a4').textContent='O código está errado. Se você não é da equipe, por favor, não tente entrar. Este é um projeto independente, feito para ajudar pessoas. Não use este espaço para machucar ainda mais quem já está sofrendo.';
+ $('porta').hidden=true;$('painel').hidden=false;if(aberto)return;
+ let p=null;try{p=await pronto}catch(e){}
+ if(!p){$('porta').hidden=false;$('resumo').textContent='Sem conexão com o banco de dados.';return}
+ if(aberto)return;aberto=true;$('resumo').textContent='Nenhum relato recebido.';
+ p.db.collection('relatos').onSnapshot(q=>q.docs.forEach(d=>{if(!casos.has(d.id))abrirCaso(p.db,d.id)}),semAcesso);
+ for(const col of ['sugestoes','bugs']){const vistos=new Set();
+  p.db.collection(col).onSnapshot(q=>q.docs.forEach(d=>{if(vistos.has(d.id))return;vistos.add(d.id);const g=el('div');$(col).append(g);
+   p.db.collection(col+'/'+d.id+'/itens').onSnapshot(r=>g.replaceChildren(...ordenar(r).map(x=>balao(x,'Enviado'))),()=>{})}),()=>{})}
+};
+document.querySelectorAll('[data-aba]').forEach(b=>b.onclick=()=>document.querySelectorAll('.aba').forEach(a=>a.hidden=a.id!==b.dataset.aba));
+minha();
+$('bLetra').onclick=()=>document.documentElement.classList.toggle('grande');
+$('bEsc').onclick=()=>$('capa').hidden=false;$('bVoltar').onclick=()=>$('capa').hidden=true;
+const ler=()=>{try{return localStorage.getItem('diario')||''}catch(e){return ''}}, ver=()=>$('notas').textContent=ler()||'Nenhuma anotação.';ver();
+$('bNota').onclick=()=>{if(!v('nota'))return;try{localStorage.setItem('diario',new Date().toLocaleString('pt-BR')+'\n'+v('nota')+'\n\n'+ler());$('nota').value='';ver()}catch(e){$('notas').textContent='Não foi possível salvar.'}};
+toqueDuplo($('bLimpa'),()=>{localStorage.removeItem('diario');ver()});
+let tempo;$('bResp').onclick=()=>{clearInterval(tempo);let n=0;const passo=()=>{if(n===12){clearInterval(tempo);$('resp').textContent='Pronto. Se quiser, fale com alguém.';return}$('resp').textContent=['Puxe o ar devagar…','Segure um pouco…','Solte o ar devagar…'][n++%3]};passo();tempo=setInterval(passo,4000)};
+</script></body></html>
